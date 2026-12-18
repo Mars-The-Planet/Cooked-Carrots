@@ -14,9 +14,9 @@ import static com.mars.cookedcarrots.Constants.MOD_ID;
 @Mod(MOD_ID)
 public class CookedCarrots {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MOD_ID);
-    public CookedCarrots() {
+    public CookedCarrots(FMLJavaModLoadingContext context) {
         CommonClass.init();
-        var eventBus = FMLJavaModLoadingContext.get().getModBusGroup();
+        var eventBus = context.getModBusGroup();
 
         CommonClass.ITEMS.forEach(ITEMS::register);
         ITEMS.register(eventBus);
